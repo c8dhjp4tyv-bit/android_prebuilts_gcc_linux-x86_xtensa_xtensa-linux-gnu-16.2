@@ -1,0 +1,33 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+package {
+    default_applicable_licenses: ["prebuilts_gcc_xtensa-linux-gnu_license"],
+}
+
+license {
+    name: "prebuilts_gcc_xtensa-linux-gnu_license",
+    visibility: [":__subpackages__"],
+    license_kinds: ["SPDX-license-identifier-GPL-3.0-or-later"],
+    license_text: ["COPYING3"],
+}
+
+// The compiler driver. Its directory also holds the linker and readelf.
+filegroup {
+    name: "xtensa-linux-gnu-gcc",
+    srcs: ["bin/xtensa-linux-gnu-gcc"],
+}
+
+// What the driver runs, so that a new version rebuilds its users.
+filegroup {
+    name: "xtensa-linux-gnu-toolchain",
+    srcs: [
+        "bin/xtensa-linux-gnu-ld",
+        "bin/xtensa-linux-gnu-readelf",
+        "lib/gcc/xtensa-linux-gnu/16/include/*.h",
+        "libexec/gcc/xtensa-linux-gnu/16/cc1",
+        "xtensa-linux-gnu/bin/as",
+    ],
+}
