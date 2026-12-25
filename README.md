@@ -20,3 +20,12 @@ tree; make, tar and the usual shell tools from the build machine. The same
 archives give the same files again, whatever the directories are.
 
 The tools need glibc 2.17 or later and nothing else.
+
+## License
+
+GCC and binutils are GPL-3.0-or-later (`COPYING3`). The compiler contains gmp,
+mpfr and mpc, which are LGPL-3.0-or-later (`COPYING3.LIB`). GCC's own headers
+have the GCC Runtime Library Exception (`COPYING.RUNTIME`).
+
+The archives above are the complete source of the tools, and `build.sh` shows
+how they were built.
