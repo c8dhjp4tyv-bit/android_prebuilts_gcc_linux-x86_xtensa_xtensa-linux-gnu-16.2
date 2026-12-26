@@ -29,6 +29,9 @@ cd "$work"
 for archive in $(cut -c 67- "$here/SOURCES"); do
     tar -xf "$archives/$archive"
 done
+for dir in binutils-2.47 gcc-16.2.0; do
+    patch -d $dir -p1 < "$here/little-endian.patch"
+done
 ln -s ../gmp-6.3.0 gcc-16.2.0/gmp
 ln -s ../mpfr-4.2.2 gcc-16.2.0/mpfr
 ln -s ../mpc-1.3.1 gcc-16.2.0/mpc

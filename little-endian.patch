@@ -1,0 +1,14 @@
+The processor of the VCN is little-endian. The instructions of the default
+configuration already are, only this value makes the data big-endian.
+
+--- a/include/xtensa-config.h
++++ b/include/xtensa-config.h
+@@ -25,7 +25,7 @@
+    macros.  */
+ 
+ #undef XCHAL_HAVE_BE
+-#define XCHAL_HAVE_BE			1
++#define XCHAL_HAVE_BE			0
+ 
+ #undef XCHAL_HAVE_DENSITY
+ #define XCHAL_HAVE_DENSITY		1

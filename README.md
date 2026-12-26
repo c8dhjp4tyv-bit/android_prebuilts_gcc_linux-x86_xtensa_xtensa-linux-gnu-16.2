@@ -1,10 +1,11 @@
 # Xtensa toolchain
 
 GCC 16.2.0 and binutils 2.47 for bare-metal Xtensa code, C only and without
-libraries. It builds firmware that runs on Xtensa processors, for example
+libraries. It builds firmware for little-endian Xtensa processors, for example
 `external/open-vcn`.
 
-These are unmodified GNU releases. `SOURCES` lists the archives with their
+These are GNU releases with one change: `little-endian.patch` sets the byte
+order of the default processor. `SOURCES` lists the archives with their
 SHA-256 sums:
 
 - https://ftp.gnu.org/gnu/gcc/gcc-16.2.0/
@@ -27,5 +28,5 @@ GCC and binutils are GPL-3.0-or-later (`COPYING3`). The compiler contains gmp,
 mpfr and mpc, which are LGPL-3.0-or-later (`COPYING3.LIB`). GCC's own headers
 have the GCC Runtime Library Exception (`COPYING.RUNTIME`).
 
-The archives above are the complete source of the tools, and `build.sh` shows
-how they were built.
+The archives above and `little-endian.patch` are the complete source of the
+tools, and `build.sh` shows how they were built.
